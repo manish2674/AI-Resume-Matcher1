@@ -1,6 +1,5 @@
-
 from io import BytesIO
-
+import pandas as pd 
 import pymupdf
 from docx import Document
 
