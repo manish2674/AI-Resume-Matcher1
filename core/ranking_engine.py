@@ -1,4 +1,3 @@
-
 def rank_candidates(candidate_results: list) -> list:
     """
     Sort candidates by final match score
