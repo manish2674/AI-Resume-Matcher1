@@ -1,4 +1,3 @@
-
 from core.parser import extract_text
 from core.text_cleaner import clean_text
 from core.candidate_info import extract_candidate_info
