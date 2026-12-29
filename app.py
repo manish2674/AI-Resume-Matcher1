@@ -1,4 +1,3 @@
-
 import json
 
 import pandas as pd
@@ -14,7 +13,6 @@ st.set_page_config(
 )
 
 
-# ---------- Dashboard Styling ----------
 st.markdown(
     """
     <style>
@@ -86,7 +84,6 @@ st.markdown(
 )
 
 
-# ---------- Reusable Section Heading ----------
 def section_heading(title, subtitle=None):
     """Render a consistent heading with an underline."""
 
@@ -102,7 +99,7 @@ def section_heading(title, subtitle=None):
         )
 
 
-# ---------- Ranking Table ----------
+
 def prepare_ranking_table(candidates):
     """Prepare candidate data for the ranking dashboard."""
 
@@ -138,7 +135,6 @@ def prepare_ranking_table(candidates):
     return pd.DataFrame(rows)
 
 
-# ---------- Skill Display ----------
 def display_skill_list(title, skills):
     """Display matched or missing skills."""
 
@@ -150,11 +146,6 @@ def display_skill_list(title, skills):
         st.write("None")
 
 
-# ==========================================================
-# MAIN DASHBOARD
-# ==========================================================
-
-# ---------- Header ----------
 st.markdown(
     """
     <div class="hero">
@@ -169,7 +160,6 @@ st.markdown(
 )
 
 
-# ---------- 01. Job Description ----------
 section_heading(
     "01 · Job Description",
     "Paste the complete job description to define candidate requirements."
@@ -182,7 +172,6 @@ jd_text = st.text_area(
 )
 
 
-# ---------- 02. Resume Upload ----------
 section_heading(
     "02 · Upload Candidate Resumes",
     "Upload multiple PDF or DOCX resumes for evaluation."
@@ -207,7 +196,6 @@ st.caption(
 st.divider()
 
 
-# ---------- 03. Analyze Candidates ----------
 if st.button(
     "Analyze and Rank Candidates",
     type="primary",
@@ -249,10 +237,6 @@ if st.button(
                 )
 
 
-# ==========================================================
-# RESULTS DASHBOARD
-# ==========================================================
-
 if "matching_results" in st.session_state:
 
     results = st.session_state["matching_results"]
@@ -264,7 +248,6 @@ if "matching_results" in st.session_state:
     st.header("03 · Candidate Ranking Dashboard")
 
 
-    # ---------- Summary Metrics ----------
     col1, col2, col3 = st.columns(3)
 
     col1.metric(
@@ -285,7 +268,6 @@ if "matching_results" in st.session_state:
 
     if candidates:
 
-        # ---------- Candidate Rankings ----------
         ranking_df = prepare_ranking_table(candidates)
 
         section_heading(
@@ -300,7 +282,6 @@ if "matching_results" in st.session_state:
         )
 
 
-        # ---------- Individual Candidate Analysis ----------
         section_heading(
             "04 · Individual Candidate Analysis",
             "Select a candidate to inspect matching evidence and score breakdown."
