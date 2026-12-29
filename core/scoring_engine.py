@@ -1,4 +1,3 @@
-
 import re
 
 from core.jd_parser import extract_qualifications
